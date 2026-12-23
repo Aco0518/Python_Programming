@@ -227,3 +227,6 @@ __marimo__/
 
 # 압축 파일
 17_ai_test.zip
+
+# 사용자가 입력한 리뷰 DB
+15_ai_text_project/data/review.db
