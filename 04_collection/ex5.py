@@ -112,6 +112,8 @@ print(hash((1, 2)))
 d = {"kor": 90, "mat": 85, "eng": 80}
 
 print(len(d))
+print(d.values())
+print(d.items())
 print(sum(d.values()))
 print(min(d), min(d.values()))
 print(max(d), max(d.values()))
@@ -128,6 +130,7 @@ def key(x):
 
 print(dict(sorted(d.items(), key=key)))
 print(dict(sorted(d.items(), key=key, reverse=True)))
+# print(sorted(d, key=key))
 
 # 정렬 기준 설정하기
 # lambda: 이름 없는(익명) 한 줄짜리 함수를 만듦
@@ -149,3 +152,5 @@ print("art" in d)
 
 print(80 in d.values())
 print(100 in d.values())
+
+print(d2)

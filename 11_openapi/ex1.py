@@ -88,7 +88,7 @@ def get_univ_list(country="Korea, Republic of"):
         if response.status_code != 200:
             print(f"요청 실패 (상태 코드: {response})")
             return
-
+        
         data = response.json()
         print(f"대학 수 : {len(data)}개")
         for i in range(0, 5):

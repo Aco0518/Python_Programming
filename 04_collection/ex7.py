@@ -65,7 +65,7 @@ print(sorted(s))
 s2 = {40, 50}
 # print(s + s2)
 print(s.union(s2))  # update 메소드와 동일한 결과, union은 새로운 객체 반환
-
+# s.union(s2) = s|s2
 # 집합 반복하기
 # print(s * 2)
 

@@ -232,7 +232,6 @@ class Student(SchoolMember):
         print(f"{self.name}가 {t.name}에게 {t.subject} 과목을 배웁니다.")
 
 
-# Teacher 자식 클래스 작성하기
 class Teacher(SchoolMember):
     def __init__(self, name, phone, subject):
         super().__init__(name, phone)
@@ -244,6 +243,9 @@ class Teacher(SchoolMember):
 
     def teach(self, s):
         print(f"{self.name}이 {s.name}에게 {self.subject} 과목을 가르칩니다.")
+
+
+# Teacher 자식 클래스 작성하기
 
 
 # 1️⃣ 부모 클래스 인스턴스 변수: name(이름), phone(연락처) -> 생성자 구현
@@ -260,7 +262,7 @@ s = Student("뽀로로", "111-1111", 1)
 t = Teacher("크롱선생님", "222-2222", "파이썬")
 
 
-# 4️⃣ 인스턴스 및 상속 관계 확인
+# # 4️⃣ 인스턴스 및 상속 관계 확인
 
 print(isinstance(s, SchoolMember))  # True
 print(isinstance(t, SchoolMember))  # True

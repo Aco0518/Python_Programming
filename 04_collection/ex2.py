@@ -32,7 +32,7 @@ print(langs)
 langs.sort()  # 오름차순 정렬
 print(langs)
 
-langs.sort(reverse="True")  # 내림차순 정렬
+langs.sort(reverse=True)  # 내림차순 정렬
 print(langs)
 
 langs.clear()  # 모든 item 삭제
@@ -155,27 +155,25 @@ print(result)
 
 # 1️⃣ 60점 이상인 점수만 뽑기
 scores = [85, 42, 73, 55, 90, 68, 35, 100]
-
-result = [x for x in scores if x >= 60]
+result = [score for score in scores if score >= 60]
 print(result)  # ✅ [85, 73, 90, 68, 100] 출력
 
 
 # 2️⃣ 60점 이상인 경우 "합격", 60점 미만은 "불합격"으로 처리
-result = ["합격" if x >= 60 else "불합격" for x in scores]
+result = ["합격" if score >= 60 else "불합격" for score in scores]
 print(
     result
 )  # ✅ ['합격', '불합격', '합격', '불합격', '합격', '합격', '불합격', '합격']
 
 
 # 3️⃣ 1 ~ 100 중 3 또는 5의 배수의 합 구하기 (sum() 함수 이용)
-result = sum([x for x in range(1, 101) if x % 3 == 0 or x % 5 == 0])
+result = sum([i for i in range(1, 101) if i % 3 == 0 or i % 5 == 0])
 print(result)  # ✅ 2418 출력
 
 
 # 4️⃣ n을 포함하고 있는 단어만 뽑기
 words = ["apple", "banana", "kiwi", "mango"]
-
-result = [x for x in words if "n" in x]
+result = [word for word in words if "n" in word]
 print(result)  # ✅ ['banana', 'mango'] 출력
 
 
@@ -185,8 +183,8 @@ scores = [
     [100, 90, 80],  # 학생 2
     [80, 70, 60],  # 학생 3
 ]
+result = [sum(score) / len(score) for score in zip(*scores)]
 
-result = [round(sum(sub_score) / len(sub_score), 2) for sub_score in zip(*scores)]
 print(result)  # ✅ [90.0, 80.0, 70.0]
 
 # 은행가 반올림

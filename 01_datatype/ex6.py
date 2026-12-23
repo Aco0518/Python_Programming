@@ -37,7 +37,7 @@ import time
 my_str = ""
 
 start = time.time()
-for i in range(10):
+for i in range(1000):
     my_str += str(i)  # 매번 새로운 문자열 객체를 생성
 end = time.time()
 
@@ -48,7 +48,7 @@ print(f"실행 시간: {end - start:.6f}초")
 my_list = []
 
 start = time.time()
-for i in range(10):
+for i in range(1000):
     my_list.append(str(i))  # 동일 리스트 객체에 append
 
 s = "".join(my_list)
@@ -83,6 +83,7 @@ print(a, b, c, d, e, f)
 
 # 확장 언패킹
 a, *b, c = s
+print(a, b, c)
 
 # =========================================================
 # 3. 문자열은 순서가 있다 -> Sequence

@@ -21,6 +21,7 @@ print(d)
 d = {"kor": 90, "mat": 85, "eng": 80, "prog": 100}
 
 # 딕셔너리 언패킹
+print(123123123)
 print(*d)
 print(*d.values())
 print(*d.items())
@@ -77,11 +78,11 @@ print(result)
 # 1️⃣ 바구니에 있는 과일의 단어 개수 세기
 words = ["apple", "banana", "apple", "cherry", "banana", "apple"]
 
-result = {str: words.count(str) for str in set(words)}
+result = {word: words.count(word) for word in set(words)}
 
 # Counter: 요소의 빈도수를 세어주는 딕셔너리 서브클래스
 # from collections import Counter
-# print(dict(Counter(words)))
+# result = dict(Counter(words))
 
 print(result)
 # ✅ {'apple': 3, 'banana': 2, 'cherry': 1}
@@ -98,7 +99,6 @@ print(result)
 # 3️⃣ 과목 리스트와 점수 리스트로 딕셔너리 만들기
 subjects = ["국어", "영어", "수학"]
 grades = [90, 80, 100]
-
 result = dict(zip(subjects, grades))
 print(result)
 
@@ -108,9 +108,15 @@ print(result)
 # 4️⃣ 기존 재고에 입고 내역을 합치기 (이미 있는 상품은 합산, 새 상품은 추가)
 stock = {"연필": 10, "지우개": 5, "노트": 3}  # 기존 재고
 incoming = {"지우개": 4, "노트": 7, "볼펜": 12}  # 입고 내역
+# for k, v in incoming.items():
+#     if k in stock:
+#         stock[k] += incoming[k]
+#     else:
+#         stock[k] = incoming[k]
+# print(stock)
 
-
-result = {k: stock[k] + v if k in stock else incoming[k] for k, v in incoming.items()}
+result = {
+    k: stock.get(k, 0) + incoming.get(k, 0) for k in stock.keys() | incoming.keys()
+}
 print(result)
-
 # ✅ {'연필': 10, '지우개': 9, '노트': 10, '볼펜': 12}

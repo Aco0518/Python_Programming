@@ -130,7 +130,7 @@ class Rectangle(Shape):
         self.h = h
 
     def area(self):
-        return (self.w) * (self.h)
+        return self.w * self.h
 
 
 # Circle 자식 클래스 작성하기
@@ -140,7 +140,7 @@ class Circle(Shape):
         self.r = r
 
     def area(self):
-        return 3.14 * (self.r) ** 2
+        return 3.14 * self.r**2
 
 
 # Triangle 자식 클래스 작성하기
@@ -148,10 +148,10 @@ class Triangle(Shape):
     def __init__(self, base, height):
         super().__init__("삼각형")
         self.base = base
-        self.heigth = height
+        self.height = height
 
     def area(self):
-        return (self.base) * (self.heigth) / 2
+        return self.base * self.height / 2
 
 
 # 1️⃣ 부모 클래스 작성

@@ -44,7 +44,7 @@ print(s.count("o"))  # 등장 횟수
 
 # 문자열 포함여부를 알려주는 멤버십 연산자
 print("Python" in s)  # 포함(True)
-print("Java" not in s)  # 미포함(False)
+print("Java" not in s)  # 미포함(True)
 
 # 특정 Prefix로 시작하고 있는지 알려주는 문자열 메소드
 print(s.startswith("Python"))  # True
@@ -63,7 +63,7 @@ print("abc".isalpha())  # 알파벳이면 True
 print("abc123".isalnum())  # 알파벳 + 숫자이면 True
 print(" \t \n".isspace())  # 공백문자이면 True
 print("hello".islower())  # 소문자이면 True
-print("HELLO".isupper)  # 대문자이면 True
+print("HELLO".isupper())  # 대문자이면 True
 
 # 구분자를 기준으로 문자열을 분리하는 문자열 메소드
 a = "apple,banana,kiwi"

@@ -26,7 +26,7 @@ import sqlite3
 
 # DB 파일 경로
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "school.db")
+DB_PATH = os.path.join(BASE_DIR, "school.db")   
 
 
 # ===========================================================
@@ -129,7 +129,7 @@ try:
     student.show_all()
 
 except sqlite3.Error as e:
-    print("DB 오류:", e)
+    print("DB 오류:", e)    
 
 finally:
     # 오류가 나더라도 반드시 connection close하기

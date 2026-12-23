@@ -76,6 +76,7 @@ print(python_class & c_class)
 
 # 2️⃣ Python만 듣는 학생 출력하기
 print(python_class - c_class)
+
 # ✅ {'김철수'}
 
 

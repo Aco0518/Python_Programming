@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI 모델 가중치 (GitHub 100MB 제한)
+*.safetensors
+
+# 이미지 (저작권)
+14_ai/images/
+14_ai/dataset/
+16_ai_image_project/data/captures/
+
+# 압축 파일
+17_ai_test.zip

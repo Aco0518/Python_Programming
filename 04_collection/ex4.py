@@ -80,7 +80,7 @@ b = (x for x in range(1, 11))
 print(a, b)
 
 print(sum(a), sum(a))
-print(sum(b), sum(b))
+print(max(b), max(b))
 
 # 1 ~ 10의 제곱수 튜플 만들기
 # ()는 튜플이 아니라 generator를 생성하는 generator 표현식임
@@ -106,7 +106,7 @@ days = ("일", "월", "화", "수", "목", "금", "토")
 hours = (2, 3, 1, 4, 5, 2, 6)
 
 # 1️⃣ 월 ~ 금까지 총 학습시간 출력하기
-print(f"{sum(hours[1:6])}시간")
+print(sum(hours[days.index("월") : (days.index("금")) + 1]))
 # ✅ 15시간
 
 
@@ -122,8 +122,9 @@ print(f"{days[hours.index(max(hours))]}요일")
 
 # 4️⃣ 가장 높은 점수와 가장 낮은 점수 출력하기
 scores = (90, 85, 78, 92, 88, 76)
-
 print(f"max 점수: {max(scores)}점, min 점수: {min(scores)}점")
+
+
 # ✅ max 점수: 92점, min 점수: 76점
 
 
@@ -135,10 +136,10 @@ stocks = (
 )
 
 # 총 재고 금액 출력
-tot = sum(price * qty for _, price, qty in stocks)
-tot = sum([price * qty for _, price, qty in stocks])
+names, prices, nums = zip(*stocks)
+print(f"총액: {sum(prices[i] * nums[i] for i in range(len(names))):,}원")
 
-print(f"총액: {tot:,}원")
+
 # ✅ 총액: 21,000원
 
 stocks = (
@@ -146,5 +147,4 @@ stocks = (
     (1000, 2000, 5000),
     (5, 3, 2),
 )
-tot = sum(price * qty for _, price, qty in zip(*stocks))
-print(tot)
+print(f"총액: {sum(stocks[1][i] * stocks[2][i] for i in range(len(stocks[0]))):,}원")

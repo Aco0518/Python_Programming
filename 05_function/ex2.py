@@ -32,6 +32,7 @@ print("함수 밖:", a)
 
 
 def swap(a, b):
+    global a, b
     a, b = b, a
     print(a, b)  # 2, 1
 
@@ -123,6 +124,8 @@ print(sorted(students, key=lambda s: s["score"]))
 
 
 # 1️⃣ n이 짝수면 True, 홀수면 False를 반환하는 함수 작성하기
+
+
 def is_even(n):
     return n % 2 == 0
 
@@ -145,8 +148,9 @@ print(num_info(4, 8, 1, 9, 3))  # ✅ (1, 9, 25, 5.0)
 
 
 def introduce(name, **kwargs):
-    info = [f"{k}: {v}" for k, v in kwargs.items()]
-    return name + " / " + " / ".join(info)
+    character = [name]
+    character.extend([f"{k}: {v}" for k, v in kwargs.items()])
+    return " / ".join(character)
 
 
 print(introduce("카리나", age=26, team="에스파", hometown="수원"))
@@ -166,10 +170,10 @@ import time
 def countdown(n):
     if n == 0:
         print("로켓 발사")
-    else:
-        print(n)
-        time.sleep(1)
-        countdown(n - 1)
+        return
+    print(n)
+    time.sleep(1)
+    countdown(n - 1)
 
 
 countdown(5)  # ✅ 5 -> 4 -> 3 -> 2 -> 1 -> 로켓 발사

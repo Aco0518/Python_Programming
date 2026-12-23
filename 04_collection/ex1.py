@@ -77,7 +77,6 @@ print(max(a))
 print(min(a))
 print(sorted(a))
 print(id(a))
-print(id(a))
 
 b = sorted(a)
 print(id(b))

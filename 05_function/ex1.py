@@ -13,6 +13,7 @@ def add(a, b):
     return a + b  # __add__() 호출
 
 
+print(0.1 + 0.2)
 print(add(3, 4))
 print(add(3.1, 3.5))
 print(add("hello", " python"))

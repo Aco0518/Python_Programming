@@ -16,6 +16,7 @@
 #  - ValueError: 값의 형식이 맞지 않을 때 (예: int("abc"))
 #  - KeyError: 딕셔너리에 없는 키로 접근할 때
 #  - TypeError: 자료형이 맞지 않는 연산을 할 때 (예: 1 + "a")
+len(123)
 # ===========================================================
 
 # 아래 코드 예상 결과는?
@@ -102,10 +103,61 @@
 # except ValueError as e:
 #     print(e)
 
-
 # =========================================================
 #  🔥 실습 문제
 # =========================================================
+
+# # 1️⃣ 사칙연산 계산기 만들기
+# #  - 피연산자가 숫자가 아닌 경우: "숫자를 입력하세요." 예외 발생
+# #  - 0으로 나눌 경우: "0으로 나눌 수 없습니다." 예외 발생
+# #  - 그 외 연산자의 경우: "지원하지 않는 연산자입니다." 예외 발생
+
+
+# def calc(n1, op, n2):
+#     try:
+#         n1, n2 = int(n1), int(n2)
+#     except ValueError:
+#         print("에러: 숫자를 입력하세요.")
+#         return
+
+#     try:
+#         result = 0
+#         match op:
+#             case "+":
+#                 result = n1 + n2
+#             case "-":
+#                 result = n1 - n2
+#             case "*":
+#                 result = n1 * n2
+#             case "/":
+#                 result = n1 / n2
+#             case _:
+#                 raise ValueError(f"에러: 지원하지 않는 연산자({op})입니다.")
+#         print(result)
+#     except ZeroDivisionError:
+#         print("에러: 0으로 나눌 수 없습니다.")
+#     except ValueError as e:
+#         print(e)
+
+
+# # 2️⃣ 계산기 함수 호출 시 예외 처리하기
+# # [입력 데이터]
+# #  ("10", "+", "5"), ("10", "/", "0"), ("10", "%", "3"), ("ten", "+", "3")
+
+# for n1, op, n2 in [
+#     ("10", "+", "5"),
+#     ("10", "/", "0"),
+#     ("10", "%", "3"),
+#     ("ten", "+", "3"),
+# ]:
+#     calc(n1, op, n2)
+
+# # [실행 결과]
+# #  - 15
+# #  - 에러: 0으로 나눌 수 없습니다.
+# #  - 에러: 지원하지 않는 연산자(%)입니다.
+# #  - 에러: 숫자를 입력하세요.
+
 
 # 1️⃣ 사칙연산 계산기 만들기
 #  - 피연산자가 숫자가 아닌 경우: "숫자를 입력하세요." 예외 발생
@@ -113,46 +165,45 @@
 #  - 그 외 연산자의 경우: "지원하지 않는 연산자입니다." 예외 발생
 
 
-def calc(a, op, b):
+def calc(n1, op, n2):
     try:
-        a, b = int(a), int(b)
+        n1, n2 = int(n1), int(n2)
     except ValueError:
         raise ValueError("숫자를 입력하세요.")
+
     match op:
         case "+":
-            return a + b
+            return n1 + n2
         case "-":
-            return a - b
+            return n1 - n2
         case "*":
-            return a * b
+            return n1 * n2
         case "/":
-            if b == 0:
+            if n2 == 0:
                 raise ZeroDivisionError("0으로 나눌 수 없습니다.")
-            return a / b
+            return n1 / n2
         case _:
             raise ValueError(f"지원하지 않는 연산자({op})입니다.")
 
 
 # 2️⃣ 계산기 함수 호출 시 예외 처리하기
+# [입력 데이터]
+#  ("10", "+", "5"), ("10", "/", "0"), ("10", "%", "3"), ("ten", "+", "3")
+
+for data in [
+    ("10", "+", "5"),
+    ("10", "/", "0"),
+    ("10", "%", "3"),
+    ("ten", "+", "3"),
+]:
+    try:
+        result = calc(*data)
+        print(result)
+    except (ValueError, ZeroDivisionError) as e:
+        print(f"에러: {e}")
+
 # [실행 결과]
 #  - 15
 #  - 에러: 0으로 나눌 수 없습니다.
 #  - 에러: 지원하지 않는 연산자(%)입니다.
 #  - 에러: 숫자를 입력하세요.
-
-for data in [("10", "+", "5"), ("10", "/", "0"), ("10", "%", "3"), ("ten", "+", "3")]:
-    try:
-        print(calc(*data))
-    except (ValueError, ZeroDivisionError) as e:
-        print("에러:", e)
-
-try:
-    for data in [
-        ("10", "+", "5"),
-        ("10", "/", "0"),
-        ("10", "%", "3"),
-        ("ten", "+", "3"),
-    ]:
-        print(calc(*data))
-except (ValueError, ZeroDivisionError) as e:
-    print("에러:", e)

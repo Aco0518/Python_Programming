@@ -20,12 +20,12 @@
 # ===========================================================
 #  2. 용어 정리
 #  1) ( 클래스, class )
-#  - 객체를 만들기 위한 ( 설계도 ) (예: 붕어빵 틀, 자동차 설계도)
+#  - 객체를 만들기 위한 ( 설계도 ) (예: 붕어여러 개 만들 수빵 틀, 자동차 설계도)
 #  - 클래스 자체는 데이터를 담는 실체가 아니라 틀임
 #
 #  2) ( 객체, object )
 #  - 클래스(설계도)로 만들어진 ( 실체 ) (예: 붕어빵, 자동차)
-#  - 하나의 클래스로 객체를 여러 개 만들 수 있음 (객체는 서로 독립적임)
+#  - 하나의 클래스로 객체를  있음 (객체는 서로 독립적임)
 #
 #  3) ( 속성, attribute ): 객체가 가진 ( 데이터 ) (예: 이름, 나이, 키)
 #
@@ -217,7 +217,6 @@ Dog.show_count()
 # =========================================================
 
 
-# Student Class 작성하기
 class Student:
     school = "디미고"
     cnt = 0
@@ -228,10 +227,10 @@ class Student:
         Student.cnt += 1
 
     def introduce(self):
-        print(f"저는 {self.num} {self.name} 입니다")
+        print(f"저는 {self.num} {self.name} 입니다.")
 
     def introduce2(self):
-        print(f"저는 {self.school}에 재학중인 {self.num} {self.name} 입니다")
+        print(f"저는 {Student.school}에 재학중인 {self.num} {self.name} 입니다.")
 
     @classmethod
     def get_std_cnt(cls):
@@ -253,12 +252,12 @@ s1.introduce()  # 저는 1301 뽀로로 입니다.
 s2.introduce()  # 저는 1401 크롱 입니다.
 
 
-# 4️⃣ 클래스 변수: school = "디미고" 추가 -> 인스턴스 메소드: introduce2() 구현
+# # 4️⃣ 클래스 변수: school = "디미고" 추가 -> 인스턴스 메소드: introduce2() 구현
 
 s1.introduce2()  # 저는 디미고에 재학중인 1301 뽀로로 입니다.
 s2.introduce2()  # 저는 디미고에 재학중인 1401 크롱 입니다.
 
 
-# 5️⃣ 클래스 메소드: get_std_cnt() 구현 (총 학생 수 리턴)
+# # 5️⃣ 클래스 메소드: get_std_cnt() 구현 (총 학생 수 리턴)
 
 print(f"총 학생 수: {Student.get_std_cnt()}명")  # 총 학생 수: 2명
